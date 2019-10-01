@@ -11,6 +11,6 @@ Everyone is welcome to create an issue if they see a feature or identify bug, we
 
 Some notes:
 
-The big features label is reserved for large features that can be done by multiple people or one person with more time. Most big features will also be important features that are needed for a project. Big features that take up lots of resources and time should be created as a note first on the project board under the requested features tab. This is so it can be determined if the feature is actually worth the time to be implemented.
+The big features label is reserved for large features that can be done by multiple people or one person with more time. Most big features will also be important features that are needed for a project. Big features that take up lots of resources and time should be created as a note first on the project board under the requested features tab. This is so it can be determined if the feature is actually worth the time to be implemented. If the feature is approved it should be converted to an issue from the card options.
 
 Issues can be assigned to multiple people if desired.
