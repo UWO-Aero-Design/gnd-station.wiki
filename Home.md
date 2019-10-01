@@ -11,3 +11,7 @@ The ground station wiki details
 * Structure -> Back end classes
 * Requirements -> features
 * Requirements -> Rules and regulations
+
+The workflow items are intended to keep the project organized and flowing smoothly. The structure items are to keep everyone updated as new components and classes are created. 
+
+Most important thing is project completion so prioritize results over organization if necessary. If a deadline comes up and the project isn't at the desired completion level then none of this will matter and anything goes. 
