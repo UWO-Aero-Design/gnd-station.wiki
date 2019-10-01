@@ -1,0 +1,3 @@
+Pull requests are used to merge feature branches into the development branch and master branches. When a feature branch is done open a pull request and add the desired commits to it. Once the pull request is created other people can comment on it and add commits to it if needed.
+
+Pull requests for merging feature branches to the development branch require two people to review and approve to be successful. Pull requests for merging the develop branch to the development branch require three people to review (including leads) to be successful.
