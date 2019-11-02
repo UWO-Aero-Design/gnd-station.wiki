@@ -82,5 +82,7 @@ Most of these features aren't set in stone and can be changed up or dropped as w
 Our stack looks like this
 ![Imgur](https://i.imgur.com/QCNqWWh.png)
 
+Note that we do have a docker compose file so if you use docker setup should be fairly simple, just do docker-compose up in the root directory where the docker-compose.yml file is located.
 
+The Vue framework is used on the frontend and the backend is written with Flask. Database uses SQLite (relational style database) which stores data in db files and doesn't require a database server. We're using RedisQueue and Celery for task management and also potentially using a Redis Cache so you may have to setup a Redis server down the line if you don't plan on using docker.
 
