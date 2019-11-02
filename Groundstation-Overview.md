@@ -79,4 +79,7 @@ Data processing
 
 Most of these features aren't set in stone and can be changed up or dropped as we go, the only important things are knowing the planes location and being able to send commands to it.
 
+Our stack looks like this
+![Stack](https://imgur.com/a/QQe86L6)
+
 
