@@ -7,4 +7,4 @@ The master branch contains major releases and is hopefully bug free at all times
 
 Any new features should be addressed in a new branch branched off of the development branch (at the most up to date point). Features should be created with the features label in front (i.e features/new-feature). Once the feature has been finished it can be merged to the development branch with a pull request. Merges from feature branch to development requires a review (from anyone) to be sure that it is a good addition and doesn't conflict with other features.
 
-Merges from development branch to master branch is done when making a new release and requires  a pull request three reviewers (including team leads) to ensure that the release has the desired functionality. Probably won't be done very often.
+Merges from development branch to master branch is done when making a new release and requires a pull request with three reviewers (including Carl) to ensure that the release has the desired functionality. Probably won't be done very often.
