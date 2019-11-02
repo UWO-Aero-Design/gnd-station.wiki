@@ -1,0 +1,1 @@
+The frontend is written in HTML,CSS,and Javscript with the Vue framework. Frontend end stuff is contained in the frontend folder with the docker file in the Docker->Frontend folder. We have a package.json in the root of the frontend folder so if you're not using Docker you can just `npm install` in the root directory.
