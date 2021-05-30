@@ -1,4 +1,4 @@
-The ground station provides support for all types of Western Aero Design vehicles. Its main purpose is to provide telemetry and payload functionality to ground station operators for the main aircraft during competition. All communications are performed over a [915Mhz Radio](https://www.adafruit.com/product/3072) using a custom formatted protocol build with [Protocol Buffers](https://developers.google.com/protocol-buffers). 
+The ground station provides support for all types of Western Aero Design vehicles. Its main purpose is to provide telemetry and payload functionality to ground station operators for the main aircraft during competition. All communications are performed over a [915Mhz Radio](https://www.adafruit.com/product/3072) using a custom formatted protocol built with [Protocol Buffers](https://developers.google.com/protocol-buffers). 
 
 The overall flow of data can be seen below.
 
@@ -11,3 +11,7 @@ A similar method is employed for sending commands. A user clicks a button on the
 For the front-end mapping, map tiles are loaded into an [OpenStreetMap](https://www.openstreetmap.org/) server which provide offline image data for the browser. Higher resolution images are available via a third-party when connected to the internet. The titles are rendered in the browser with a library called [Leaflet](https://leafletjs.com/).
 
 The MongoDB instance and the OpenStreetMap server are run inside a [Docker](https://www.docker.com/) container which increase portability of the ground station. The NodeJS server cannot be run in a similar manner due to restrictions with Docker's access to host machines' USB ports.
+
+
+To view more informtation about each component of the ground station, click the links below:
+* [[Gitflow|gitflow]]
