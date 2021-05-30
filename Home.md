@@ -15,3 +15,8 @@ The MongoDB instance and the OpenStreetMap server are run inside a [Docker](http
 
 To view more informtation about each component of the ground station, click the links below:
 * [[Gitflow|gitflow]]
+* [[Frontend|frontend]]
+* [[NodeJS Server (backend)|backend]]
+* [[MongoDB|database]]
+* [[Mapping|openstreetmap]]
+* [[Using Issues|issues]]
