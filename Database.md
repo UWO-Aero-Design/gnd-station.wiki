@@ -1,1 +1,17 @@
-To be completed.
+# Database
+
+### Overview
+The database is kept as simple as possible to ensure any code or message changes don't break the database. For this reason, [MongoDB](https://www.mongodb.com/), a [non-relational database](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data), was chosen. This means that every record in the database can be stored as a JSON "blob" and there won't be any restrictions on the data structure. This does mean we need to be careful writing code that reads/writes to the database because we can't make assumptions on the structure of the data.
+
+### Structure
+I know it was just said that the database does not have any structure, but we do impose _some_ rules on the data. This is done through the use of [Mongoose](https://mongoosejs.com/), a NodeJS package that acts as a wrapper around MongoDB. All reads, writes, and modifications happen through this Mongoose wrapper. In the `models/` folder, there is a `RecordingModel.js` which describes the structure of an entry in the database. It is called a "recording" because each entry is a distinct flight of the aircraft. The schema near the top of this file is the structure of an entry. There's an optional field for a name, that defaults to the date, and optional entries for any location metadata, as well as two arrays: one for commands and one for telemetry. These take the form of a "Message", which is the compiled Protocol Buffers object that was created in the [Messages repository](https://github.com/UWO-Aero-Design/message). This means that the database is completely decoupled from our messaging protocol.
+
+### Start/Stop a Recording
+Since there can only be one recording at a time, the `Recording` object tracks if a recording is active, and the ID of the active recording. This means that a little bit of state checking needs to be performed before creating a new Recording entry. The [RecordRoute](https://github.com/UWO-Aero-Design/gnd-station/blob/develop/api/routes/RecordRoute.js#L37-L45) has a good example of starting a recording. We first check that there is not already an active recording, then we create and save a new recording, before setting it as the active recording. A similar pattern is followed when [stopping a recording](https://github.com/UWO-Aero-Design/gnd-station/blob/develop/api/routes/RecordRoute.js#L26-L30): check that there is an active recording, and then clear that recording. 
+
+### Adding Data to a Recording
+Adding data to a recording is as easy as checking if there is an active recording and then calling either `add_command()` or `add_telemetry()` with the Protocol Buffers message. This can be seen in the [database config file](https://github.com/UWO-Aero-Design/gnd-station/blob/develop/api/config/database.js#L32-L44). The [USB config file](https://github.com/UWO-Aero-Design/gnd-station/blob/develop/api/config/usb.js) emits an event when sending or receiving data. The event contains the Protocol Buffers message, ready to be inserted into the database. We first check that a recording is active, then retrieve the current recording with `await Record.findById(Record.get_current_recording())`, then add either the telemetry or commands to the active recording. 
+
+### Ground Station Without Database
+The ground station should be able to run without access to the database. All code should be written is such a manner that a user can run the ground station without the database. 
+
